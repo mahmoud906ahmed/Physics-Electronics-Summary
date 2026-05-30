@@ -1,0 +1,209 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem}
+.tab{padding:7px 16px;border-radius:20px;font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all 0.15s}
+.tab.active{background:#3C3489;color:#fff;border-color:#3C3489}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:12px;overflow:hidden}
+.card-head{padding:12px 16px;background:var(--color-background-secondary);font-size:14px;font-weight:600;color:var(--color-text-primary);direction:rtl;display:flex;align-items:center;gap:8px}
+.card-body{padding:14px 16px}
+.law{display:flex;align-items:center;gap:10px;margin-bottom:10px;direction:rtl}
+.law:last-child{margin-bottom:0}
+.law-name{font-size:13px;font-weight:500;color:var(--color-text-primary);min-width:120px;text-align:right;flex-shrink:0}
+.law-formula{font-family:var(--font-mono);background:#F0EFFE;color:#3C3489;padding:4px 10px;border-radius:8px;font-size:13px;white-space:nowrap}
+.law-note{font-size:12px;color:var(--color-text-secondary);flex:1;text-align:right}
+.idea{padding:8px 12px;border-radius:8px;margin-bottom:8px;font-size:13px;direction:rtl;text-align:right;line-height:1.6;border-right:3px solid}
+.idea:last-child{margin-bottom:0}
+.idea.green{background:#EAF3DE;border-color:#4CAF50;color:#1B3A0A}
+.idea.blue{background:#E8F0FE;border-color:#4A90D9;color:#0D2B5E}
+.idea.orange{background:#FFF3E0;border-color:#FF9800;color:#5C2E00}
+.idea.purple{background:#F3F0FD;border-color:#7C4DFF;color:#2D0080}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;margin-left:6px;background:#3C3489;color:#fff}
+</style>
+<div class="wrap">
+<div class="tabs">
+  <div class="tab active" onclick="show('laws')">📐 القوانين</div>
+  <div class="tab" onclick="show('semi')">⚡ أشباه الموصلات</div>
+  <div class="tab" onclick="show('bjt')">🔌 BJT & MOSFET</div>
+  <div class="tab" onclick="show('power')">🔋 مصادر الطاقة</div>
+  <div class="tab" onclick="show('ic')">🔬 تصنيع IC</div>
+  <div class="tab" onclick="show('cmos')">💡 CMOS & منطق</div>
+</div>
+
+<!-- LAWS -->
+<div class="section active" id="laws">
+  <div class="card">
+    <div class="card-head">⚡ قانون كولوم والمجال</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">كولوم</span><span class="law-formula">F = k·Q₁Q₂/r²</span><span class="law-note">القوة ∝ الشحنات، عكسياً ∝ r²</span></div>
+      <div class="law"><span class="law-name">المجال</span><span class="law-formula">E = F/q</span><span class="law-note">قوة على وحدة شحنة موجبة</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🔗 قوانين كيرشهوف</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">KCL</span><span class="law-formula">ΣI_داخل = ΣI_خارج</span><span class="law-note">حفظ الشحنة عند العقدة</span></div>
+      <div class="law"><span class="law-name">KVL</span><span class="law-formula">ΣV = 0</span><span class="law-note">حفظ الطاقة في المسار المغلق</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">📏 المقاومة وأوم</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">مقاومة السلك</span><span class="law-formula">R = ρL/A</span><span class="law-note">R∝L و R∝1/A</span></div>
+      <div class="law"><span class="law-name">أوم المجهري</span><span class="law-formula">J = σE</span><span class="law-note">الشكل الجوهري لقانون أوم</span></div>
+      <div class="law"><span class="law-name">الموصلية</span><span class="law-formula">σ = 1/ρ</span><span class="law-note">عكس المقاومية</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🔋 السعة والطاقة</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">السعة</span><span class="law-formula">C = Q/V</span><span class="law-note">فاراد = كولوم/فولت</span></div>
+      <div class="law"><span class="law-name">طاقة المكثف</span><span class="law-formula">W = ½CV²</span><span class="law-note">مخزنة في المجال الكهربائي</span></div>
+      <div class="law"><span class="law-name">المكثف اللوحي</span><span class="law-formula">C = εA/d</span><span class="law-note">C∝A و C∝1/d</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🌀 التوصيل 3-phase</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">نجمة ★</span><span class="law-formula">VL=√3·Vph | IL=Iph</span><span class="law-note">الجهد يُضرب في √3</span></div>
+      <div class="law"><span class="law-name">مثلث △</span><span class="law-formula">VL=Vph | IL=√3·Iph</span><span class="law-note">التيار يُضرب في √3</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🎵 الفلاتر</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">تردد القطع RC</span><span class="law-formula">fc = 1/(2πRC)</span><span class="law-note">Low-pass & High-pass</span></div>
+      <div class="law"><span class="law-name">Nyquist</span><span class="law-formula">fs ≥ 2·fmax</span><span class="law-note">لتجنب Aliasing</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SEMICONDUCTORS -->
+<div class="section" id="semi">
+  <div class="card">
+    <div class="card-head">💎 مبادئ أشباه الموصلات</div>
+    <div class="card-body">
+      <div class="idea green">🔵 <strong>Intrinsic:</strong> إلكترونات = ثقوب (n=p). عند 0K = عازل تام.</div>
+      <div class="idea blue">🟢 <strong>N-type:</strong> Donor → إلكترونات زيادة. فيرمي يرتفع نحو نطاق التوصيل.</div>
+      <div class="idea orange">🔴 <strong>P-type:</strong> Acceptor → ثقوب زيادة. فيرمي ينزل نحو نطاق التكافؤ.</div>
+      <div class="idea purple">🌡️ <strong>الحرارة:</strong> ترفع تركيز الحاملات (عكس المعادن) → مقاومة تقل.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">⚡ الوصلة PN</div>
+    <div class="card-body">
+      <div class="idea green">⚡ <strong>التوازن:</strong> تيار انتشار = تيار انجراف. لا تيار صافٍ.</div>
+      <div class="idea blue">➡️ <strong>أمامي:</strong> منطقة استنزاف تضيق، حاجز ينخفض، تيار كبير. Si: 0.7V | Ge: 0.3V</div>
+      <div class="idea orange">⬅️ <strong>عكسي:</strong> منطقة استنزاف تتسع، تيار أقلية ضئيل فقط.</div>
+      <div class="idea purple">💥 <strong>انهيار:</strong> عند جهد عكسي كافٍ → Avalanche أو Zener.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BJT & MOSFET -->
+<div class="section" id="bjt">
+  <div class="card">
+    <div class="card-head">🔌 BJT — أوضاع التشغيل</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">كسب التيار β</span><span class="law-formula">IC = β × IB</span><span class="law-note">β = hFE = 50–500 نموذجياً</span></div>
+      <div class="idea green">📡 <strong>Active (تضخيم):</strong> BE أمامي + BC عكسي</div>
+      <div class="idea blue">🔴 <strong>Saturation (مغلق ON):</strong> كلاهما أمامي → VCE ≈ 0.2V</div>
+      <div class="idea orange">⚪ <strong>Cutoff (مفتوح OFF):</strong> IB=0 → IC≈0 → مفتاح مفتوح</div>
+      <div class="idea purple">🔄 <strong>Common-Emitter:</strong> كسب عالي + عكس طور 180°</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🎛️ MOSFET</div>
+    <div class="card-body">
+      <div class="idea green">🔒 <strong>Gate معزول بـ SiO₂</strong> → IG ≈ 0 → ممانعة دخل ~ 10¹⁴Ω</div>
+      <div class="idea blue">🎚️ <strong>جهاز متحكم بالجهد:</strong> VGS يتحكم في ID</div>
+      <div class="idea orange">⚡ <strong>Enhancement:</strong> قناة تتكون لما VGS > Vth</div>
+      <div class="idea purple">🆚 <strong>BJT vs MOSFET:</strong> BJT = تيار | MOSFET = جهد</div>
+    </div>
+  </div>
+</div>
+
+<!-- POWER SUPPLY -->
+<div class="section" id="power">
+  <div class="card">
+    <div class="card-head">🔋 مصدر الطاقة AC→DC</div>
+    <div class="card-body">
+      <div class="idea green">📋 <strong>الترتيب:</strong> محوّل → مقوّم → مرشح → منظّم</div>
+      <div class="idea blue">🌊 <strong>Half-wave:</strong> ديود واحد، f_ripple = f_supply، كفاءة ~40%</div>
+      <div class="idea orange">⚡ <strong>Full-wave:</strong> f_ripple = 2×f_supply، كفاءة ~81%</div>
+      <div class="idea purple">🌉 <strong>Bridge:</strong> 4 ديودات، Full-wave بدون center-tap</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">📉 تقليل التموج</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">تموج مكثف</span><span class="law-formula">Vr ≈ I/(f·C)</span><span class="law-note">C أكبر = تموج أقل</span></div>
+      <div class="idea green">⚡ <strong>مكثف:</strong> يشحن عند القمم، يتفرغ في القيعان</div>
+      <div class="idea blue">🌀 <strong>ملف:</strong> يعاكس التغير المفاجئ في التيار (V=L·dI/dt)</div>
+      <div class="idea orange">🔧 <strong>Zener:</strong> يثبّت الجهد عند Vz في الانهيار العكسي</div>
+    </div>
+  </div>
+</div>
+
+<!-- IC FABRICATION -->
+<div class="section" id="ic">
+  <div class="card">
+    <div class="card-head">🏭 خطوات تصنيع IC</div>
+    <div class="card-body">
+      <div class="idea green">1️⃣ <strong>الأكسدة:</strong> Si + O₂ → SiO₂ (عازل)</div>
+      <div class="idea blue">2️⃣ <strong>الفوتوليثوغرافيا:</strong> Mask + ضوء → نمط على Photoresist</div>
+      <div class="idea orange">3️⃣ <strong>الحفر:</strong> رطب (HF) أو جاف (بلازما) → إزالة انتقائية</div>
+      <div class="idea purple">4️⃣ <strong>التطعيم:</strong> Ion Implantation → مناطق P/N</div>
+      <div class="idea green">5️⃣ <strong>الترسيب:</strong> CVD/PVD → طبقات SiO₂/Metal/Poly-Si</div>
+      <div class="idea blue">6️⃣ <strong>التمثيل المعدني:</strong> أسلاك Al/Cu توصّل المكونات</div>
+      <div class="idea orange">7️⃣ <strong>التغليف:</strong> حماية + أطراف للخارج</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">📊 مستويات التكامل</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">SSI</span><span class="law-formula">1–10 بوابات</span><span class="law-note">أول جيل ICs</span></div>
+      <div class="law"><span class="law-name">MSI</span><span class="law-formula">10–100</span><span class="law-note">عدادات، مسجلات</span></div>
+      <div class="law"><span class="law-name">LSI</span><span class="law-formula">100–1,000</span><span class="law-note">ذاكرة بسيطة</span></div>
+      <div class="law"><span class="law-name">VLSI</span><span class="law-formula">1K–10M</span><span class="law-note">معالجات، FPGAs</span></div>
+      <div class="law"><span class="law-name">ULSI</span><span class="law-formula">&gt;10M</span><span class="law-note">معالجات حديثة (مليارات)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CMOS & LOGIC -->
+<div class="section" id="cmos">
+  <div class="card">
+    <div class="card-head">⚙️ CMOS والطاقة</div>
+    <div class="card-body">
+      <div class="law"><span class="law-name">طاقة ديناميكية</span><span class="law-formula">P = α·C·V²·f</span><span class="law-note">الأهم في التصميم الحديث</span></div>
+      <div class="idea green">✅ <strong>V ينخفض بمقدار 2 → طاقة تقل لـ ¼</strong> (V² العلاقة)</div>
+      <div class="idea blue">📈 <strong>f أعلى = طاقة أعلى</strong> (علاقة طردية)</div>
+      <div class="idea orange">😴 <strong>طاقة ساكنة ≈ 0</strong> في CMOS المثالي (لا مسار DC مباشر)</div>
+      <div class="idea purple">🔗 <strong>CMOS = NMOS + PMOS</strong> يكمّل بعضهم</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">🔢 البوابات المنطقية الأساسية</div>
+    <div class="card-body">
+      <div class="idea green">🔵 <strong>AND:</strong> خروج=1 فقط لو كل المداخل=1</div>
+      <div class="idea blue">🟢 <strong>OR:</strong> خروج=1 لو أي مدخل=1</div>
+      <div class="idea orange">🔴 <strong>NOT:</strong> عكس المدخل (Inverter)</div>
+      <div class="idea purple">⚫ <strong>NAND/NOR:</strong> Universal Gates — ممكن تبني كل المنطق منهم</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
